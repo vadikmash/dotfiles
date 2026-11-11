@@ -1,0 +1,67 @@
+# ~/.gitconfig -- managed by ~/Projects/dotfiles (stow package: git)
+# Machine/job-specific overrides go in ~/.gitconfig.local (untracked, included last).
+
+[user]
+	name = Vadzim Mashnitski
+	email = vadikmash@gmail.com
+
+[core]
+	ignorecase = false
+	editor = nvim
+	excludesfile = ~/.config/git/ignore
+
+[init]
+	defaultBranch = main
+
+[fetch]
+	prune = true
+
+[pull]
+	rebase = true
+	ff = true
+
+[push]
+	default = current
+	autoSetupRemote = true
+
+[rebase]
+	autoStash = true
+	updateRefs = true
+
+[merge]
+	conflictStyle = zdiff3
+
+[diff]
+	colorMoved = zebra
+	algorithm = histogram
+
+[rerere]
+	enabled = true
+
+[column]
+	ui = auto
+
+[branch]
+	sort = -committerdate
+
+[help]
+	autocorrect = prompt
+
+[log]
+	date = iso
+
+[alias]
+	st = status -sb
+	co = checkout
+	br = branch
+	lg = log --graph --pretty=format:'%C(auto)%h%d %s %C(dim)(%ar, %an)%C(reset)'
+
+[filter "lfs"]
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+	smudge = git-lfs smudge -- %f
+
+# Keep last so local values override everything above.
+[include]
+	path = ~/.gitconfig.local

@@ -1,0 +1,4 @@
+--target=~
+--no-folding
+--verbose=1
+--ignore=\.DS_Store

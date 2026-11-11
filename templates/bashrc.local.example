@@ -1,0 +1,8 @@
+# shellcheck shell=bash
+# ~/.bashrc.local -- NOT tracked. Sourced at the end of ~/.bashrc (interactive only).
+# Machine- or job-specific aliases, functions and env go here.
+
+# Example: launchers that resume pinned Claude Code sessions in a project.
+# _work_dir="$HOME/Projects/work"
+# _resume() { cd "$_work_dir" && claude -r "$1" "${@:2}"; }
+# resume-foo() { _resume <session-uuid> "$@"; }   # short description

@@ -1,0 +1,22 @@
+# Global gitignore (core.excludesfile). Only OS/editor noise; project ignores belong in each repo.
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+._*
+.Spotlight-V100
+.Trashes
+
+# Editors
+*.swp
+*.swo
+*~
+.idea/
+*.iml
+
+# Local env / scratch
+.envrc.local
+*.local.md
+.claude/settings.local.json

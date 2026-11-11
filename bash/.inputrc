@@ -1,0 +1,16 @@
+# ~/.inputrc -- readline config (bash, psql, python REPL, ...).
+
+# Case-insensitive completion; treat - and _ as equivalent.
+set completion-ignore-case on
+set completion-map-case on
+
+# List all matches on the first Tab instead of ringing the bell.
+set show-all-if-ambiguous on
+
+# Color completion lists by file type (uses LS_COLORS) and mark symlinked dirs.
+set colored-stats on
+set mark-symlinked-directories on
+
+# Up/Down: search history for lines starting with what is already typed.
+"\e[A": history-search-backward
+"\e[B": history-search-forward

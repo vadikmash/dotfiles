@@ -1,0 +1,37 @@
+# macOS
+.DS_Store
+._*
+
+# machine-local overrides and secrets: never commit
+*.local
+.secrets/
+secrets.sh
+env.sh.local
+*.pem
+*.key
+id_*
+!id_*.pub
+
+# tool state that could land here via stow tree-folding
+gh/.config/gh/hosts.yml
+cursor/**/mcp.json
+claude/.claude/.credentials.json
+claude/.claude/projects/
+claude/.claude/sessions/
+claude/.claude/todos/
+claude/.claude/statsig/
+claude/.claude/shell-snapshots/
+nvim/.config/nvim/.netrwhist
+*.swp
+*~
+
+# install.sh backups if run with a repo-relative path by mistake
+.dotfiles-backup-*/
+
+# planning docs / drafts (kept outside the public repo)
+PLAN.md
+OVERVIEW.md
+.drafts/
+
+# employer-specific plugin/marketplace list: stowed from here but not published
+claude/.claude/settings.json

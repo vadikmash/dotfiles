@@ -1,0 +1,21 @@
+# ~/.gitconfig.local -- NOT tracked. Included last from ~/.gitconfig, so it overrides it.
+# Per-organisation identity keyed on the remote URL (git >= 2.36), so the right
+# email is picked automatically once a remote exists. Each included file holds
+# just:   [user]\n\temail = you@work.example
+#
+# [includeIf "hasconfig:remote.*.url:git@github.com:SomeOrg/**"]
+# 	path = ~/.gitconfig.d/someorg
+# [includeIf "hasconfig:remote.*.url:https://github.com/SomeOrg/**"]
+# 	path = ~/.gitconfig.d/someorg
+#
+# Directory-based fallback for repos that have no remote yet (trailing slash matters):
+# [includeIf "gitdir:~/Projects/work/"]
+# 	path = ~/.gitconfig.d/someorg
+#
+# Signing (only if you set up a key on this machine):
+# [user]
+# 	signingkey = ~/.ssh/id_ed25519.pub
+# [gpg]
+# 	format = ssh
+# [commit]
+# 	gpgsign = true
