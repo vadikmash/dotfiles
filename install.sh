@@ -9,6 +9,9 @@ DOTFILES="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PACKAGES=(bash zsh profile shell fish git tmux nvim npm gh claude cursor)
 BACKUP_DIR="$HOME/.dotfiles-backup-$(date +%Y%m%d)"
 BREW_BIN=/opt/homebrew/bin/brew
+LOGIN_SHELL=/opt/homebrew/bin/bash
+NVM_DIR="$HOME/.nvm"
+NVM_INSTALL_URL=https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh
 DRY_RUN=0
 DO_BREW=1
 
@@ -55,16 +58,48 @@ if (( DO_BREW )); then
     # Third-party taps are ignored until trusted (brew doctor). Trust only what we use.
     if brew trust --help >/dev/null 2>&1; then
       run brew trust --formula oven-sh/bun/bun
+      run brew trust --formula hmbown/deepseek-tui/deepseek-tui
       run brew trust --cask mtslzr/marmaduke-chromium/marmaduke-chromium
       run brew trust --cask titenkov/tap/belarusian-keyboard
     fi
-    log "brew bundle"
-    # check/--no-upgrade: install what is missing, do not mass-upgrade outdated casks
-    if brew bundle check --no-upgrade --file "$DOTFILES/Brewfile" >/dev/null 2>&1; then
-      echo "    Brewfile satisfied"
-    else
-      run brew bundle --no-upgrade --file "$DOTFILES/Brewfile"
-    fi
+  fi
+fi
+
+# ---------------------------------------------------------------- 2b. nvm + node
+# Before brew bundle: its `npm` entries need node. PROFILE=/dev/null stops the
+# installer from appending to ~/.bashrc (env.sh and .bashrc already load nvm).
+log "nvm + node"
+if [[ -s "$NVM_DIR/nvm.sh" ]]; then
+  echo "    present: nvm $(sed -nE 's/.*"version": "([^"]+)".*/\1/p' "$NVM_DIR/package.json")"
+else
+  if (( DRY_RUN )); then
+    echo "    [dry-run] PROFILE=/dev/null bash -c \"\$(curl -fsSL $NVM_INSTALL_URL)\""
+  else
+    PROFILE=/dev/null bash -c "$(curl -fsSL "$NVM_INSTALL_URL")"
+  fi
+fi
+if [[ -r "$NVM_DIR/alias/default" ]]; then
+  echo "    default node: $(cat "$NVM_DIR/alias/default")"
+elif [[ -s "$NVM_DIR/nvm.sh" ]]; then
+  # env.sh only resolves an exact version alias (e.g. v24.15.0), not lts/*.
+  # shellcheck disable=SC2016  # expanded by the inner bash
+  run bash -c '. "$NVM_DIR/nvm.sh" && nvm install --lts && nvm alias default "$(nvm version lts/*)"'
+else
+  (( DRY_RUN )) && echo "    [dry-run] nvm install --lts && nvm alias default <exact lts version>"
+fi
+# Put the default node on PATH for brew bundle below.
+# shellcheck source=shell/.config/shell/env.sh
+[[ -r "$NVM_DIR/alias/default" ]] && . "$DOTFILES/shell/.config/shell/env.sh"
+
+# ---------------------------------------------------------------- 2c. brew bundle
+if (( DO_BREW )) && [[ -x "$BREW_BIN" ]]; then
+  log "brew bundle"
+  # check/--no-upgrade: install what is missing, do not mass-upgrade outdated casks.
+  # A failed entry (network, app store, one bad cask) must not stop the stow step.
+  if brew bundle check --no-upgrade --file "$DOTFILES/Brewfile" >/dev/null 2>&1; then
+    echo "    Brewfile satisfied"
+  elif ! run brew bundle --no-upgrade --file "$DOTFILES/Brewfile"; then
+    warn "brew bundle had failures; continuing. Re-run '$0' later or 'brew bundle --file $DOTFILES/Brewfile'"
   fi
 fi
 
@@ -135,6 +170,22 @@ log "Login noise / Terminal session files"
 for f in "$HOME/.hushlogin" "$HOME/.bash_sessions_disable"; do
   if [[ -e "$f" ]]; then echo "    exists: ${f/#$HOME/~}"; else run touch "$f"; fi
 done
+
+# ---------------------------------------------------------------- 6. login shell
+# The config assumes Homebrew bash as the login shell (zsh is only kept usable).
+log "Login shell"
+current_shell=$(dscl . -read "$HOME" UserShell 2>/dev/null | awk '{print $2}') || current_shell=${SHELL-}
+if [[ "$current_shell" == "$LOGIN_SHELL" ]]; then
+  echo "    already $LOGIN_SHELL"
+elif [[ ! -x "$LOGIN_SHELL" ]]; then
+  warn "$LOGIN_SHELL not installed; login shell left as $current_shell"
+else
+  if ! grep -qxF "$LOGIN_SHELL" /etc/shells; then
+    if (( DRY_RUN )); then echo "    [dry-run] echo $LOGIN_SHELL | sudo tee -a /etc/shells"
+    else echo "$LOGIN_SHELL" | sudo tee -a /etc/shells >/dev/null; fi
+  fi
+  run chsh -s "$LOGIN_SHELL"
+fi
 
 if (( DRY_RUN )); then log "Done (dry run, nothing changed)"; else log "Done"; fi
 [[ -d "$BACKUP_DIR" ]] && echo "    originals saved in ${BACKUP_DIR/#$HOME/~}"

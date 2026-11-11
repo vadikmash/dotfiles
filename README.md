@@ -8,17 +8,33 @@ whole directories).
 ## Install
 
 ```bash
-git clone git@github.com:vadikmash/dotfiles.git ~/Projects/dotfiles
+# HTTPS: a new machine has no SSH key yet (switch later with `git remote set-url`)
+git clone https://github.com/vadikmash/dotfiles.git ~/Projects/dotfiles
 cd ~/Projects/dotfiles
 ./install.sh --dry-run   # show what would happen
 ./install.sh             # do it
 ```
 
-`install.sh` is idempotent. It installs the Xcode CLT and Homebrew if missing,
-runs `brew bundle`, creates `~/.secrets/env.sh` from `secrets.example.sh`
-(mode 0600) and the local override files from `templates/`, moves any real
-file that would conflict with a symlink to `~/.dotfiles-backup-<date>/`, then
-runs `stow -R` for each package.
+`install.sh` is idempotent (Apple Silicon only: it assumes `/opt/homebrew`).
+It installs the Xcode CLT and Homebrew if missing, installs nvm plus the
+current LTS node as the default (before `brew bundle`, whose `npm` entries need
+it), runs `brew bundle` (failures only warn), creates `~/.secrets/env.sh` from
+`secrets.example.sh` (mode 0600) and the local override files from
+`templates/`, moves any real file that would conflict with a symlink to
+`~/.dotfiles-backup-<date>/`, runs `stow -R` for each package, and finally
+makes Homebrew bash the login shell (asks for `sudo` to add it to
+`/etc/shells`).
+
+### After install (manual)
+
+1. `ssh-keygen -t ed25519`, add the key to GitHub, `gh auth login`.
+2. Fill in the tokens in `~/.secrets/env.sh`.
+3. Edit `~/.gitconfig.local` and create one `~/.gitconfig.d/<org>` file per
+   work identity (see the template). Check with
+   `git config --list --show-origin --includes`.
+4. Recreate `~/.claude/settings.json`: the `claude` package is gitignored, so
+   it does not exist in a fresh clone and `install.sh` skips it.
+5. Open a new terminal (login shell changed).
 
 ## Packages
 
