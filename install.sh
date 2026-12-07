@@ -57,6 +57,7 @@ if (( DO_BREW )); then
     eval "$("$BREW_BIN" shellenv)"
     # Third-party taps are ignored until trusted (brew doctor). Trust only what we use.
     if brew trust --help >/dev/null 2>&1; then
+      run brew trust --formula hashicorp/tap/terraform
       run brew trust --formula oven-sh/bun/bun
       run brew trust --formula hmbown/deepseek-tui/deepseek-tui
       run brew trust --cask mtslzr/marmaduke-chromium/marmaduke-chromium

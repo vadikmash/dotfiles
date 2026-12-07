@@ -8,6 +8,7 @@
 
 # ---------------------------------------------------------------- taps
 # Third-party taps must be trusted or Homebrew ignores them (see install.sh).
+tap "hashicorp/tap"
 tap "hmbown/deepseek-tui", "https://github.com/Hmbown/homebrew-deepseek-tui"
 tap "mtslzr/marmaduke-chromium"
 tap "oven-sh/bun"
@@ -68,6 +69,8 @@ brew "hmbown/deepseek-tui/deepseek-tui", trusted: true   # brew doctor: deprecat
 brew "awscli"
 brew "aws-cdk"
 brew "aws-sam-cli"
+brew "hashicorp/tap/terraform", trusted: true
+brew "opentofu"
 brew "doctl"
 brew "firebase-cli"
 brew "cloudflared"
