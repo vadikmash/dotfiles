@@ -8,6 +8,7 @@
 
 # ---------------------------------------------------------------- taps
 # Third-party taps must be trusted or Homebrew ignores them (see install.sh).
+tap "hashicorp/tap"
 tap "hmbown/deepseek-tui", "https://github.com/Hmbown/homebrew-deepseek-tui"
 tap "mtslzr/marmaduke-chromium"
 tap "oven-sh/bun"
@@ -21,6 +22,7 @@ brew "stow"                         # NEW (dotfiles manager)
 brew "fish"
 brew "tmux"
 brew "neovim"
+brew "lazygit"                       # LazyVim <leader>gg
 brew "git"
 brew "git-lfs"
 brew "gh"
@@ -56,7 +58,7 @@ brew "oven-sh/bun/bun"              # missing from dump: tap was untrusted
 
 # ---------------------------------------------------------------- dev: tools / editor support
 brew "actionlint"
-brew "tree-sitter"
+brew "tree-sitter-cli"                # LazyVim needs the CLI to build parsers
 brew "lua-language-server"
 brew "luarocks"
 brew "stylua"
@@ -67,6 +69,8 @@ brew "hmbown/deepseek-tui/deepseek-tui", trusted: true   # brew doctor: deprecat
 brew "awscli"
 brew "aws-cdk"
 brew "aws-sam-cli"
+brew "hashicorp/tap/terraform", trusted: true
+brew "opentofu"
 brew "doctl"
 brew "firebase-cli"
 brew "cloudflared"
