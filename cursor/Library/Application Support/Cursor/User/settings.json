@@ -1,27 +1,26 @@
 {
-    "files.associations": {
-        ".env*": "dotenv"
-    },
-    "editor.tokenColorCustomizations": {
-        "textMateRules": [
-            {
-                "scope": "keyword.other.dotenv",
-                "settings": {
-                    "foreground": "#FF000000"
-                }
-            }
-        ]
-    },
-    "sherlock.userId": "93ac27fd-0793-4b1d-b2e2-88b365e5dd31",
-    "workbench.colorTheme": "GitHub Dark Default",
-    "[typescriptreact]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode"
-    },
-    "[typescript]": {
-        "editor.defaultFormatter": "esbenp.prettier-vscode"
-    },
-    "notebook.formatOnSave.enabled": true,
-    "editor.formatOnSave": true,
-    "security.promptForLocalFileProtocolHandling": false,
-    "window.autoDetectColorScheme": false
+  "files.associations": {
+    ".env*": "dotenv",
+  },
+  "editor.tokenColorCustomizations": {
+    "textMateRules": [
+      {
+        "scope": "keyword.other.dotenv",
+        "settings": {
+          "foreground": "#FF000000",
+        },
+      },
+    ],
+  },
+  "workbench.colorTheme": "GitHub Dark Default",
+  "[typescriptreact]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "esbenp.prettier-vscode",
+  },
+  "notebook.formatOnSave.enabled": true,
+  "editor.formatOnSave": true,
+  "security.promptForLocalFileProtocolHandling": false,
+  "window.autoDetectColorScheme": false,
 }

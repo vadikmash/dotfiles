@@ -21,6 +21,7 @@ brew "stow"                         # NEW (dotfiles manager)
 brew "fish"
 brew "tmux"
 brew "neovim"
+brew "lazygit"                       # LazyVim <leader>gg
 brew "git"
 brew "git-lfs"
 brew "gh"
@@ -56,7 +57,7 @@ brew "oven-sh/bun/bun"              # missing from dump: tap was untrusted
 
 # ---------------------------------------------------------------- dev: tools / editor support
 brew "actionlint"
-brew "tree-sitter"
+brew "tree-sitter-cli"                # LazyVim needs the CLI to build parsers
 brew "lua-language-server"
 brew "luarocks"
 brew "stylua"
